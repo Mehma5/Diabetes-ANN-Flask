@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction - ANN</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Diabetes Prediction System</h1>
+        <p class="subtitle">AI-Powered Prediction using Artificial Neural Network</p>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form action="/predict" method="POST">
+
+            <label>Age</label>
+            <input type="number" name="age" min="1" max="120" step="any" required>
+
+            <label>Hypertension</label>
+            <select name="hypertension" required>
+                <option value="">Select</option>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>Heart Disease</label>
+            <select name="heart_disease" required>
+                <option value="">Select</option>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>BMI</label>
+            <input type="number" name="bmi" min="0.1" step="any" required>
+
+            <label>HbA1c Level</label>
+            <input type="number" name="hba1c" min="0.1" step="any" required>
+
+            <label>Blood Glucose Level</label>
+            <input type="number" name="glucose" min="0.1" step="any" required>
+
+            <label>Gender</label>
+            <select name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Smoking History</label>
+            <select name="smoking" required>
+                <option value="">Select Smoking History</option>
+                <option value="never">Never</option>
+                <option value="current">Current</option>
+                <option value="ever">Ever</option>
+                <option value="former">Former</option>
+                <option value="not current">Not Current</option>
+                <option value="No Info">No Info</option>
+            </select>
+
+            <button type="submit">Predict Diabetes</button>
+
+        </form>
+    </div>
+
+</body>
+</html>
